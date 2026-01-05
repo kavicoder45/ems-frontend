@@ -1,8 +1,10 @@
 import React, {useState,useEffect} from 'react'
 import {getEmployee} from "../services/EmployeeService"
+import { useNavigate } from 'react-router-dom';
 
 const ListEmployeeComponent = () => {
     const [employee,setEmployee] = useState([0]);
+    const navigator = useNavigate();
 
     useEffect(
         ()=>{
@@ -15,9 +17,16 @@ const ListEmployeeComponent = () => {
         }
     )
 
+    function addNewEmployee(){
+        return navigator('/add-employee');
+    }
+
   return (
     <div className='container'>
     <h1 className='text-center'>List of Employees</h1>
+
+    <button className='btn btn-primary mb-2' onClick={addNewEmployee}>Add Employee</button>
+
     <table className='table table-striped table-bordered'>
         <thead className='thead-light'>
             <tr>
