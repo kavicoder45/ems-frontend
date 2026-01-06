@@ -6,17 +6,52 @@ const EmployeeComponent = () => {
   const[firstName,setFirstName] = useState("");
   const[lastName,setLastName] = useState("");
   const[email,setEmail] = useState(""); 
-
   const navigator = useNavigate();
+
+  const[error,setError] = useState({
+    firstName: "",
+    lastName:"",
+    email:""
+
+  });
+
+  function validateForm()
+  {
+    let valid = true;
+    let errorCopy = {... error};
+
+    if(!(firstName.trim()))
+    {
+      valid = false;
+      errorCopy.firstName = "first name is required";
+    }
+     if(!(lastName.trim()))
+    {
+      valid = false;
+      errorCopy.lastName = "last name is required";
+    }
+     if(!(email.trim()))
+    {
+      valid = false;
+      errorCopy.email = "email name is required";
+    }
+
+    setError(errorCopy);
+    return valid;
+  }
+
 
   function handleSubmit(e)
   {
     e.preventDefault();
+
+    if(validateForm())
+    {
     const employee = {firstName,lastName,email};
     console.log(employee);
     createEmployee(employee);
     navigator("/employees");
-
+    }
   }
 
 
@@ -35,8 +70,9 @@ const EmployeeComponent = () => {
                 placeholder='Enter your first name'
                  name='firstName'
                  value={firstName}
-                 className='form-control'
+                 className={`form-control ${error.firstName ? 'is-invalid':''}`}
                  onChange={(e) => setFirstName(e.target.value)} />
+                 {error.firstName && <div className='invalid-feedback'>{error.firstName}</div>}
               </div>
               <div className='form-group mb-2'>
                 <label htmlFor="lastName">lastName</label>
@@ -44,8 +80,9 @@ const EmployeeComponent = () => {
                 placeholder='Enter your last name'
                  name='lastName'
                  value={lastName}
-                 className='form-control'
+                 className={`form-control ${error.lastName ?'is-invalid':' '}`}
                  onChange={(e) => setLastName(e.target.value)} />
+                 {error.lastName && <div className='invalid-feedback'>{error.lastName}</div>}
               </div>
                <div className='form-group mb-2'>
                 <label htmlFor="email">Email</label>
@@ -53,9 +90,9 @@ const EmployeeComponent = () => {
                 placeholder='Enter your email'
                  name='email'
                  value={email}
-                 className='form-control'
+                 className={`form-control ${error.lastName ?'is-invalid':' '}`}
                  onChange={(e) => setEmail(e.target.value)} />
-                <small class="form-text text-muted">We'll never share your email with anyone else.</small>
+                  {error.email && <div className='invalid-feedback'>{error.email}</div>}
               </div>
               <button className='btn btn-success' onClick={handleSubmit}>Submit</button>
             </form>
